@@ -11,6 +11,10 @@ Contributors: add user-facing changes under **[Unreleased]** in your PR to `deve
 
 ## [Unreleased]
 
+### Fixed
+
+- **Project health status dot accessibility** (`ProjectStatusDot`, `TopNavAppSwitcher`, `TopNavProjectSwitcher`): replaced `aria-hidden` on `ProjectStatusDot` with `role="img"` and `aria-label` from `STATUS_LABEL`, and included `projectStatusLabel(...)` in both collapsed switcher trigger `aria-label`s so screen readers announce project/app health status (`Healthy`, `Elevated errors`, `Critical error rate`, `No recent telemetry`) in both collapsed triggers and expanded switcher lists. ([#366](https://github.com/Telemetry-Tracker/telemetry-tracker/issues/366))
+
 ### Changed
 
 - **Expo EAS Update source maps page** (/error-tracking/react-native/expo-source-maps): shorter `<title>` without the brand suffix (78 → 58 chars), rewritten meta description, FAQPage JSON-LD generated from the same FAQ data as the visible FAQ (5 questions), and the EAS Observe comparison updated with Expo's documented source-map uploads for EAS Build (`uploadSourceMaps: true`, EAS CLI ≥ 22.0.0) and EAS Update (`eas update --upload-source-maps`, EAS CLI ≥ 24.9.0). "Last updated" 2026-12. ([#1055](https://github.com/Telemetry-Tracker/telemetry-tracker/issues/1055))
