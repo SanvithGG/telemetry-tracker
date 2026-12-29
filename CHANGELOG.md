@@ -11,6 +11,10 @@ Contributors: add user-facing changes under **[Unreleased]** in your PR to `deve
 
 ## [Unreleased]
 
+### Fixed
+
+- **Time range picker accessibility** (`TimeRangePicker`): added `aria-label="Custom relative time range"` on the custom relative input, `aria-hidden` on its decorative search icon, `aria-pressed` on preset / `No date filter (all rows)` / `Absolute date` buttons, and an sr-only `(selected)` hint on the active custom relative row. ([#374](https://github.com/Telemetry-Tracker/telemetry-tracker/issues/374))
+
 ### Changed
 
 - **Expo EAS Update source maps page** (/error-tracking/react-native/expo-source-maps): shorter `<title>` without the brand suffix (78 → 58 chars), rewritten meta description, FAQPage JSON-LD generated from the same FAQ data as the visible FAQ (5 questions), and the EAS Observe comparison updated with Expo's documented source-map uploads for EAS Build (`uploadSourceMaps: true`, EAS CLI ≥ 22.0.0) and EAS Update (`eas update --upload-source-maps`, EAS CLI ≥ 24.9.0). "Last updated" 2026-12. ([#1055](https://github.com/Telemetry-Tracker/telemetry-tracker/issues/1055))

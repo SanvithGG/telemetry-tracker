@@ -189,12 +189,13 @@ export function TimeRangePicker({
           </p>
 
           <div className="mx-2 mb-2 flex items-center gap-2 rounded-md border border-border bg-background px-2.5 py-1.5 focus-within:border-border-strong">
-            <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <Search className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
             <input
               ref={inputRef}
               value={customInput}
               onChange={(e) => setCustomInput(e.target.value)}
               onKeyDown={onCustomKeyDown}
+              aria-label="Custom relative time range"
               placeholder="Custom: 2h, 4d, 8w…"
               className={cn(searchInputClassName, "w-full py-0.5 text-sm")}
             />
@@ -205,6 +206,7 @@ export function TimeRangePicker({
               <li>
                 <button
                   type="button"
+                  aria-pressed={isUnselected}
                   className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors ${optionClass(isUnselected)}`}
                   onClick={() => {
                     clearDateFilter();
@@ -226,6 +228,7 @@ export function TimeRangePicker({
                 <li key={preset.key}>
                   <button
                     type="button"
+                    aria-pressed={selected}
                     className={`flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm transition-colors ${optionClass(selected)}`}
                     onClick={() => {
                       applyPreset(preset.key);
@@ -249,6 +252,7 @@ export function TimeRangePicker({
                 <div className={`flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm ${optionClass(true)}`}>
                   <Check className="h-3.5 w-3.5 shrink-0" aria-hidden />
                   {range.label}
+                  <span className="sr-only"> (selected)</span>
                 </div>
               </li>
             ) : null}
@@ -258,6 +262,7 @@ export function TimeRangePicker({
             {!showAbsolute ? (
               <button
                 type="button"
+                aria-pressed={isAbsolute}
                 className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm text-foreground hover:bg-surface/80"
                 onClick={() => {
                   setFromDate(isoToDateInput(range.gte));
